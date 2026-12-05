@@ -1,3 +1,5 @@
+# Web Scraping begins
+
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service as ChromeService
 from webdriver_manager.chrome import ChromeDriverManager
@@ -28,7 +30,29 @@ for city, row in [('Boston', boston_data), ('New York', new_york_data)]:
     weather = {
         'City': city,
         'Country': row[1].text,
-        'Conditions': row[3].text,
+        'Conditions': row[2].text,
+        'Temperature': row[4].text,
+        'Wind': row[5].text,
+        'Local Time': row[6].text
+    }
+
+    weather_results.append(weather)
+
+# print(weather_results)
+
+# The above code needs modifying after adjusting something in the following Data Cleaning stage. Basically, Conditons code will change.
+
+# Data Cleaning & Transformation begins
+
+weather_results = []
+
+for city, row in [('Boston', boston_data), ('New York', new_york_data)]:
+    condition = row[2].find_element(By.TAG_NAME, "title").get_attribute("textContent")
+
+    weather = {
+        'City': city,
+        'Country': row[1].text,
+        'Conditions': condition,
         'Temperature': row[4].text,
         'Wind': row[5].text,
         'Local Time': row[6].text
@@ -39,4 +63,7 @@ for city, row in [('Boston', boston_data), ('New York', new_york_data)]:
 print(weather_results)
 
 df = pd.DataFrame(weather_results)
+
 df.to_csv('weather_results.csv', index=False)
+
+print(df)

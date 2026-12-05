@@ -64,6 +64,9 @@ print(weather_results)
 
 df = pd.DataFrame(weather_results)
 
+# Dropping duplicates just in case this issue arises.
+df = df.drop_duplicates()
+
 df.to_csv('weather_results.csv', index=False)
 
 print(df)

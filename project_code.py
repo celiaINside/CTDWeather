@@ -8,6 +8,12 @@ import pandas as pd
 import json
 driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()))
 
+import glob
+import sqlalchemy as sa
+import sqlite3
+import os
+db_path = "./db/weather_db.db"
+
 driver.get("https://www.timeanddate.com/weather/")
 
 boston = driver.find_element(
@@ -70,3 +76,17 @@ df = df.drop_duplicates()
 df.to_csv('weather_results.csv', index=False)
 
 print(df)
+
+# Database work begins. First, make sure the database directory exists
+os.makedirs("./db", exist_ok=True)
+
+# Create a database engine to import csv tables into its own table in a SQLite database
+engine = sa.create_engine('sqlite:///db/weather_db.db')
+
+# Connect to SQLite database
+with sqlite3.connect("./db/weather_db.db") as conn:
+
+    # Write DataFrame to a SQLite table
+    df.to_sql("cities", conn, if_exists="replace", index=False)
+
+    print("Weather data successfully imported into SQLite!")

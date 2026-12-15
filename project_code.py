@@ -16,55 +16,78 @@ db_path = "./db/weather_db.db"
 
 driver.get("https://www.timeanddate.com/weather/")
 
-boston = driver.find_element(
-    By.XPATH,
-    "//tr[.//a[contains(@href, '/weather/usa/boston')]]")
+# boston = driver.find_element(
+#     By.XPATH,
+#     "//tr[.//a[contains(@href, '/weather/usa/boston')]]")
 
-new_york = driver.find_element(
-    By.XPATH,
-    "//tr[.//a[contains(@href, '/weather/usa/new-york')]]")
+# new_york = driver.find_element(
+#     By.XPATH,
+#     "//tr[.//a[contains(@href, '/weather/usa/new-york')]]")
 
-boston_data = boston.find_elements(By.TAG_NAME, "td")
-new_york_data = new_york.find_elements(By.TAG_NAME, "td")
+# boston_data = boston.find_elements(By.TAG_NAME, "td")
+# new_york_data = new_york.find_elements(By.TAG_NAME, "td")
 
-# print([cell.text for cell in boston_data])
-# print([cell.text for cell in new_york_data])
+# Creating a list of cities below and modifying code to more easily include more cities
+# than just the original two with which I started as seen above.
+cities = {
+    "boston": "Boston",
+    "new-york": "New York",
+    "washington-dc": "Washington D.C.",
+    "philadelphia": "Philadelphia"
+}
+weather_results = []
+
+for city in cities:
+    row = driver.find_element(
+        By.XPATH,
+        f"//tr[.//a[contains(@href, '/weather/usa/{city}')]]"
+    )
+
+    row_data = row.find_elements(By.TAG_NAME, "td")
+
+# The loop below finds my listed cities and then Data Cleaning begins. Cleaning happens
+# when I find the text value associated with Condition and utilize that instead of the
+# image symbol shown in the table. Then, I do some more text conversions. 
+# I also am normalizing missing values w/ a function below.
+
+def clean_value(value):
+    if value is None:
+        return None
+
+    value = value.strip()
+
+    if value == "" or "not available" in value.lower() or value in ["N/A", "--"]:
+        return None
+
+    return value
 
 weather_results = []
 
-for city, row in [('Boston', boston_data), ('New York', new_york_data)]:
+for city_slug, city_name in cities.items():
+
+    row = driver.find_element(
+        By.XPATH,
+        f"//tr[.//a[contains(@href, '/weather/usa/{city_slug}')]]"
+    )
+
+    row_data = row.find_elements(By.TAG_NAME, "td")
+
+    condition = row_data[2].find_element(
+        By.TAG_NAME, "title"
+    ).get_attribute("textContent")
+
     weather = {
-        'City': city,
-        'Country': row[1].text,
-        'Conditions': row[2].text,
-        'Temperature': row[4].text,
-        'Wind': row[5].text,
-        'Local Time': row[6].text
+        'City': city_name,
+        'Country': clean_value(row_data[1].text),
+        'Conditions': clean_value(condition),
+        'Temperature': clean_value(row_data[4].text),
+        'Wind': clean_value(row_data[5].text),
+        'Local Time': clean_value(row_data[6].text)
     }
 
     weather_results.append(weather)
 
-# print(weather_results)
-
-# The above code needs modifying after adjusting something in the following Data Cleaning stage. Basically, Conditons code will change.
-
-# Data Cleaning & Transformation begins
-
-weather_results = []
-
-for city, row in [('Boston', boston_data), ('New York', new_york_data)]:
-    condition = row[2].find_element(By.TAG_NAME, "title").get_attribute("textContent")
-
-    weather = {
-        'City': city,
-        'Country': row[1].text,
-        'Conditions': condition,
-        'Temperature': row[4].text,
-        'Wind': row[5].text,
-        'Local Time': row[6].text
-    }
-
-    weather_results.append(weather)
+# Begin to convert to DataFrame.
 
 print(weather_results)
 

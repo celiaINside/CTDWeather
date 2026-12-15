@@ -1,0 +1,27 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import sqlite3
+import plotly.express as px
+
+# Connect to database
+conn = sqlite3.connect("./db/weather_db.db")
+
+# Query the database
+df = pd.read_sql_query("SELECT * FROM cities", conn)
+
+# Must convert Temperature to numeric values before plotting it
+df["Temperature"] = (
+    df["Temperature"]
+    .str.replace("°F", "", regex=False)
+    .astype(float)
+)
+
+# Create visualization
+fig = px.scatter(df, x="City", y="Temperature",
+             title="Temperature by City")
+
+fig.update_yaxes(range=[0, 100])
+
+fig.show()
+
+conn.close()

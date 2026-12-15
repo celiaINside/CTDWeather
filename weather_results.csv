@@ -1,3 +1,5 @@
 City,Country,Conditions,Temperature,Wind,Local Time
-Boston,USA,Passing clouds. Quite cool,41 °F,9 mph,Fri 11:01 pm
-New York,USA,Mostly cloudy. Quite cool,44 °F,6 mph,Fri 11:01 pm
+Boston,USA,Light rain. Fog,61 °F,29 mph,Tue 1:23 am
+New York,USA,Light rain. Fog,63 °F,,Tue 1:23 am
+Washington D.C.,USA,Drizzle. Fog,61 °F,8 mph,Tue 1:23 am
+Philadelphia,USA,Fog. Mild,63 °F,10 mph,Tue 1:23 am

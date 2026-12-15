@@ -5,7 +5,6 @@ plotly
 seaborn
 gunicorn
 streamlit
-line_plot
 
 selenium
 webdriver-manager

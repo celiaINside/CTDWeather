@@ -12,12 +12,14 @@ def create_scatter_plot():
     # Query the database
     df = pd.read_sql_query("SELECT * FROM cities", conn)
 
-    # Must convert Temperature to numeric values before plotting
-    df["Temperature"] = (
-        df["Temperature"]
-        .str.replace("°F", "", regex=False)
-        .astype(float)
-    )
+    # Must convert Temperature to numeric values before plotting. Note: I updated this code to be more expansive and equal to the data
+    # cleaning that happens in my streamlit app.
+    df["Temperature"] = pd.to_numeric(
+    df["Temperature"].astype(str).str.replace(
+        r"[^\d.-]", "", regex=True
+    ),
+    errors="coerce"
+)
 
     # Create visualization
     fig = px.scatter(df, x="City", y="Temperature",

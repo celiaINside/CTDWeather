@@ -8,7 +8,7 @@ Run the program (project_code.py) to get the current weather for these cities di
 Then, run the streamlit_app.py file to access the dashboard.
 Here's a preview of my Streamlit dashboard:
 
-![Screenshot of my Streamlit weather dashboard](images/weather_dashboard.png)
+![Screenshot of my Streamlit weather dashboard](images/weather_dashboard.jpg)
 
 Inside the dashboard, you can use the dropdown menu in the sidebar to get the current weather (temperature, conditions, wind) for the chosen cities. You can also Refresh Data via a button at the bottom of the page to get realtime data.
 

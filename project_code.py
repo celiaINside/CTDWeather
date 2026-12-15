@@ -35,15 +35,6 @@ cities = {
     "washington-dc": "Washington D.C.",
     "philadelphia": "Philadelphia"
 }
-weather_results = []
-
-for city in cities:
-    row = driver.find_element(
-        By.XPATH,
-        f"//tr[.//a[contains(@href, '/weather/usa/{city}')]]"
-    )
-
-    row_data = row.find_elements(By.TAG_NAME, "td")
 
 # The loop below finds my listed cities and then Data Cleaning begins. Cleaning happens
 # when I find the text value associated with Condition and utilize that instead of the

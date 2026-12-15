@@ -12,7 +12,7 @@ Here's a preview of my Streamlit dashboard:
 
 Inside the dashboard, you can use the dropdown menu in the sidebar to get the current weather (temperature, conditions, wind) for the chosen cities. You can also Refresh Data via a button at the bottom of the page to get realtime data.
 
-Please note that multiple dependencies must be installed for program to function correctly. These are listed at the top, and read as follows:
+Please note that multiple dependencies must be installed for the project_code program to function correctly. These are listed at the top of the file, and read as follows:
 
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service as ChromeService
@@ -22,3 +22,28 @@ import pandas as pd
 import json
 driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()))
 
+driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()))
+
+import glob
+import sqlalchemy as sa
+import sqlite3
+import os
+
+The following dependencies must be installed for the streamlit_app program to function correctly:
+
+import streamlit as st  
+import pandas as pd     # Used to work with tabular data
+import numpy as np      # Helps generate random numbers
+import plotly.express as px  # For interactive charts
+import sqlite3 # To read from my existing weather database
+from scatter_plot import create_scatter_plot
+
+import subprocess
+import sys
+
+Last, the scatter_ploy file requires these dependencies:
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import sqlite3
+import plotly.express as px

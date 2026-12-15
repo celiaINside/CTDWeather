@@ -3,6 +3,7 @@ import pandas as pd     # Used to work with tabular data
 import numpy as np      # Helps generate random numbers
 import plotly.express as px  # For interactive charts
 import sqlite3 # To read from my existing weather database
+from scatter_plot import create_scatter_plot
 
 # Style coding to address layout and spacing
 st.set_page_config(layout="wide")
@@ -79,7 +80,7 @@ fig = px.bar(
     y=['Temperature'], 
     text=df["Temperature"].apply(lambda temp: f"{temp:.0f}°F"),
     title="Current Temperature by City", 
-    color=("City & Conditions")
+    color=("City")
   )  # Bar chart
 
 fig.update_traces(
@@ -90,16 +91,32 @@ fig.update_traces(
 # Render the chart in the app
 st.plotly_chart(fig)
 
+# Here, i'm calling the function for my scatter plot (from a separate file) to appear now in my dashboard.
+fig = create_scatter_plot()
+
+st.plotly_chart(fig)
+
+# Begin donut chart of current conditions across these cities.
+
+fig = px.pie(
+    df,
+    names="City & Conditions",
+    title="Weather Conditions Breakdown",
+    hole=0.4
+)
+
+st.plotly_chart(fig)
+
 # Here, I'm adding code that gives the user the ability to refresh the weather data. Basically, it runs my scraper program
 # and then reruns the dashboard program to display the latest data.
 
 import subprocess
-import streamlit as st
+import sys
 
 if st.button("Refresh Weather"):
     with st.spinner("Getting the latest weather..."):
         result = subprocess.run(
-            ["python", "project_code.py"],
+            [sys.executable, "project_code.py"],
             capture_output=True,
             text=True
         )

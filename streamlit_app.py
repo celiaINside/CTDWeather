@@ -80,7 +80,7 @@ fig = px.bar(
     y=['Temperature'], 
     text=df["Temperature"].apply(lambda temp: f"{temp:.0f}°F"),
     title="Current Temperature by City", 
-    color=("City")
+    color="City"
   )  # Bar chart
 
 fig.update_traces(

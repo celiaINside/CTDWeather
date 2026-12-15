@@ -13,10 +13,6 @@ st.markdown("""
     .block-container {
         padding-top: 1rem;
     }
-
-    div[data-testid="stDivider"] {
-        margin-bottom: 0.5rem;
-    }
     </style>
     """, unsafe_allow_html=True)
 
@@ -71,9 +67,13 @@ with col3:
     st.metric("Wind", display_value(wind)
 )
 
-# Add a bar chart comparing all cities — gives full context beyond the filter
+# Here, I'm calling the function for my scatter plot (from a separate file) to appear now in my dashboard.
+fig = create_scatter_plot(filtered_df)
+
+st.plotly_chart(fig)
 st.divider()
 
+# Add a bar chart comparing all cities — gives full context beyond the filter
 fig = px.bar(
     df, 
     x='City', 
@@ -88,16 +88,10 @@ fig.update_traces(
     textfont_size=24
 )
 
-# Render the chart in the app
-st.plotly_chart(fig)
-
-# Here, i'm calling the function for my scatter plot (from a separate file) to appear now in my dashboard.
-fig = create_scatter_plot()
-
+# Render the bar chart in the app
 st.plotly_chart(fig)
 
 # Begin donut chart of current conditions across these cities.
-
 fig = px.pie(
     df,
     names="City & Conditions",
